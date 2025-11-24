@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/decs.js"></script>
+
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/decs.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-sidebar">
+        <div class="sidebar-logo">
+          <img src="assets/img/logo.png" alt="logo" class="logo" />
+        </div>
+        <div class="sidebar-refs-container">
+          <!--Main-->
+          <span class="sidebar-refs-topics">Dashboard</span>
+          <div class="sidebar-opts-container">
+            <a href="index.html" class="sidebar-opts">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="feather feather-home"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span class="sidebar-opts-desc">Main</span>
+            </a>
+          </div>
+          <div class="sidebar-breaks"></div>
+          <!--Fichas-->
+          <span class="sidebar-refs-topics">Processos</span>
+          <div class="sidebar-opts-container">
+            <!--Individuo-->
+            <a href="#" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <defs />
+                <path
+                  d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
+                />
+                <path
+                  d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z"
+                />
+              </svg>
+              <span class="sidebar-opts-desc">Indivíduo</span>
+            </a>
+            <!--Empresas-->
+            <a href="#" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+              >
+                <defs />
+                <line x1="11.04" y1="14.88" x2="12.96" y2="14.88" />
+                <line x1="11.04" y1="11.04" x2="12.96" y2="11.04" />
+                <line x1="11.04" y1="7.21" x2="12.96" y2="7.21" />
+                <line x1="7.21" y1="14.88" x2="9.13" y2="14.88" />
+                <line x1="7.21" y1="11.04" x2="9.13" y2="11.04" />
+                <line x1="7.21" y1="7.21" x2="9.13" y2="7.21" />
+                <line x1="14.88" y1="14.88" x2="16.79" y2="14.88" />
+                <line x1="14.88" y1="11.04" x2="16.79" y2="11.04" />
+                <line x1="14.88" y1="7.21" x2="16.79" y2="7.21" />
+                <rect x="9.13" y="18.71" width="5.75" height="3.83" />
+                <line x1="23.5" y1="22.54" x2="0.5" y2="22.54" />
+                <polygon
+                  points="16.79 3.38 16.79 1.46 7.21 1.46 7.21 3.38 4.33 3.38 4.33 22.54 19.67 22.54 19.67 3.38 16.79 3.38"
+                />
+              </svg>
+              <span class="sidebar-opts-desc">Empresa</span>
+            </a>
+          </div>
+          <div class="sidebar-breaks"></div>
+          <!--Data-->
+          <span class="sidebar-refs-topics">Documentação</span>
+          <div class="sidebar-opts-container">
+            <!--Upload-->
+            <a href="" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                id="sidebar-svg-upload"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs />
+                <path
+                  d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H12M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                />
+                <path d="M17.5 21L17.5 15M17.5 15L20 17.5M17.5 15L15 17.5" />
+              </svg>
+              <span class="sidebar-opts-desc">Upload</span>
+            </a>
+            <!--Export-->
+            <a href="" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs />
+                <path d="M13 11L21.2 2.8" />
+                <path d="M22 6.8V2H17.2" />
+                <path
+                  d="M11 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15C20 22 22 20 22 15V13"
+                />
+              </svg>
+              <span class="sidebar-opts-desc">Exportar</span>
+            </a>
+          </div>
+        </div>
+        <div class="sidebar-btn-end">
+          <div class="sidebar-btn-end-container">
+            <!--BTN FAQ-->
+            <button class="sidebar-end-btns">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <path d="M12 17h.01" />
+              </svg>
+            </button>
+            <!--BTN Settings-->
+            <button class="sidebar-end-btns">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.65"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <circle r="3" cy="12" cx="12"></circle>
+                <path
+                  fill-rule="evenodd"
+                  d="m10.069 3.364c.646-1.817 3.216-1.817 3.862 0 .407 1.144 1.714 1.685 2.811 1.164 1.742-.828 3.559 1.00 2.731 2.731-.521 1.097.02 2.404 1.164 2.811 1.817.646 1.817 3.216 0 3.862-1.144.407-1.685 1.714-1.164 2.811.828 1.742-1.00 3.559-2.731 2.731-1.097-.521-2.404.02-2.811 1.164-.646 1.817-3.216 1.817-3.862 0-.407-1.144-1.714-1.685-2.811-1.164-1.742.828-3.559-1.00-2.731-2.731.521-1.097-.02-2.404-1.164-2.811-1.817-.646-1.817-3.216 0-3.862 1.144-.407 1.685-1.714 1.164-2.811-.828-1.742 1.00-3.559 2.731-2.731 1.097.521 2.404-.02 2.811-1.164z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+            <!--BTN LOGOUT-->
+            <button class="sidebar-end-btns">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                transform="matrix(-1,0,0,1,0,0)"
+              >
+                <defs />
+                <path d="M15 12L2 12M2 12L5.5 9M2 12L5.5 15" />
+                <path
+                  d="M9.00195 7C9.01406 4.82497 9.11051 3.64706 9.87889 2.87868C10.7576 2 12.1718 2 15.0002 2H16.0002C18.8286 2 20.2429 2 21.1215 2.87868C22.0002 3.75736 22.0002 5.17157 22.0002 8V16C22.0002 18.8284 22.0002 20.2426 21.1215 21.1213C20.3531 21.8897 19.1752 21.9862 17 21.9983M9.00195 17C9.01406 19.175 9.11051 20.3529 9.87889 21.1213C10.5202 21.7626 11.4467 21.9359 13 21.9827"
+                />
+              </svg>
+            </button>
+            <!--COLLAPSE-->
+          </div>
+        </div>
+      </div>
+        <div class="app-main-content">
+            <div class="app-header">
+                <div class="app-header-left">
+                    <a href="" class="tabs-header-left active-tab"><span>All Declarations</span></a>
+                    <a href="" class="tabs-header-left"><span>Import</span></a>
+                    <a href="" class="tabs-header-left"><span>Export</span></a>
+                    <a href="" class="tabs-header-left"><span>Templates</span></a>
+                </div>
+                <div class="app-header-right">
+                    <button class="theme-switch">
+                        <svg
+                            class="moon"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                        >
+                            <defs></defs>
+                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                        </svg>
+                    </button>
+                    <button class="notification-btn">
+                        <svg
+                            class="notification"
+                            fill="currentColor"
+                            stroke="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="0"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                        >
+                            <defs></defs>
+                            <path d="M10,21h4a2,2,0,0,1-4,0ZM3.076,18.383a1,1,0,0,1,.217-1.09L5,15.586V10a7.006,7.006,0,0,1,6-6.92V2a1,1,0,0,1,2,0V3.08A7.006,7.006,0,0,1,19,10v5.586l1.707,1.707A1,1,0,0,1,20,19H4A1,1,0,0,1,3.076,18.383ZM6.414,17H17.586l-.293-.293A1,1,0,0,1,17,16V10A5,5,0,0,0,7,10v6a1,1,0,0,1-.293.707Z"></path>
+                        </svg>
+                    </button>
+                    <button class="stats-btn">
+                        <svg
+                            class="stats"
+                            fill="currentColor"
+                            stroke="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="0"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                        >
+                            <defs></defs>
+                            <path d="M23,24H1a1,1,0,0,1-1-1V1A1,1,0,0,1,2,1V22H23A1,1,0,0,1,23,24ZM18,20a1,1,0,0,1-1-1V8a1,1,0,0,1,2,0V19A1,1,0,0,1,18,20Zm-4,0h0a1,1,0,0,1-1-1V12a1,1,0,0,1,1-1h0a1,1,0,0,1,1,1v7A1,1,0,0,1,14,20Zm-4,0a1,1,0,0,1-1-1V3a1,1,0,0,1,2,0V19A1,1,0,0,1,10,20ZM6,20a1,1,0,0,1-1-1V9a1,1,0,0,1,2,0V19A1,1,0,0,1,6,20Z"></path>
+                        </svg>
+                    </button>
+                    <button class="profile-btn">
+                        <img src="../assets/img/user.png" />
+                        <span>System</span>
+                    </button>
+                </div>
+            </div>
+            <div class="app-content-container">
+                <!-- <div class="tabs-search-container">
+                    <div class="tabs-container">
+                        <a class="impexp-a-topics active">All Declarations</a>
+                        <a class="impexp-a-topics">Import</a>
+                        <a class="impexp-a-topics">Export</a>
+                        <a class="impexp-a-topics">Templates</a>
+                    </div>
+                    <div class="div-search-config">
+                        <div class="div-search-bar">
+                            <input type="text" placeholder="Search" class="table-search">
+                        </div>
+                        <div class="div-filter-config">
+                            <button class="btn-config-list">
+                                <svg class="btn-cds-settings" id="openModal" xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 20 20" height="20" fill="none"><g stroke-width="1.5" stroke-linecap="round"><circle r="2.5" cy="10" cx="10"></circle><path fill-rule="evenodd" d="m8.39079 2.80235c.53842-1.51424 2.67991-1.51424 3.21831-.00001.3392.95358 1.4284 1.40477 2.3425.97027 1.4514-.68995 2.9657.82427 2.2758 2.27575-.4345.91407.0166 2.00334.9702 2.34248 1.5143.53842 1.5143 2.67996 0 3.21836-.9536.3391-1.4047 1.4284-.9702 2.3425.6899 1.4514-.8244 2.9656-2.2758 2.2757-.9141-.4345-2.0033.0167-2.3425.9703-.5384 1.5142-2.67989 1.5142-3.21831 0-.33914-.9536-1.4284-1.4048-2.34247-.9703-1.45148.6899-2.96571-.8243-2.27575-2.2757.43449-.9141-.01669-2.0034-.97028-2.3425-1.51422-.5384-1.51422-2.67994.00001-3.21836.95358-.33914 1.40476-1.42841.97027-2.34248-.68996-1.45148.82427-2.9657 2.27575-2.27575.91407.4345 2.00333-.01669 2.34247-.97026z" clip-rule="evenodd"></path></g></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="table-container">
+                    <div class="lbl-span">
+                        <span class="lines-lbl-span">Lines (15)</span>
+                    </div>
+                    <div class="action-container">
+                        <div class="div-search-config">
+                            <div class="div-search-bar">
+                                <input type="text" placeholder="Search" class="table-search">
+                            </div>
+                            <div class="div-filter-config">
+                                <button class="btn-config-list">
+                                    <svg class="btn-cds-settings" id="openModal" xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 20 20" height="20" fill="none"><g stroke-width="1.5" stroke-linecap="round"><circle r="2.5" cy="10" cx="10"></circle><path fill-rule="evenodd" d="m8.39079 2.80235c.53842-1.51424 2.67991-1.51424 3.21831-.00001.3392.95358 1.4284 1.40477 2.3425.97027 1.4514-.68995 2.9657.82427 2.2758 2.27575-.4345.91407.0166 2.00334.9702 2.34248 1.5143.53842 1.5143 2.67996 0 3.21836-.9536.3391-1.4047 1.4284-.9702 2.3425.6899 1.4514-.8244 2.9656-2.2758 2.2757-.9141-.4345-2.0033.0167-2.3425.9703-.5384 1.5142-2.67989 1.5142-3.21831 0-.33914-.9536-1.4284-1.4048-2.34247-.9703-1.45148.6899-2.96571-.8243-2.27575-2.2757.43449-.9141-.01669-2.0034-.97028-2.3425-1.51422-.5384-1.51422-2.67994.00001-3.21836.95358-.33914 1.40476-1.42841.97027-2.34248-.68996-1.45148.82427-2.9657 2.27575-2.27575.91407.4345 2.00333-.01669 2.34247-.97026z" clip-rule="evenodd"></path></g></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="action-btns-container">
+                            <button class="action-btns">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    preserveAspectRatio="xMidYMid meet"
+                                >
+                                    <path d="M6 12h12M12 6v12"/>
+                                </svg>
+                                Add Customs
+                            </button>
+                            <button class="action-btns">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="21"
+                                    height="21"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    viewBox="0 0 24 24"
+                                    preserveAspectRatio="xMidYMid meet"
+                                >
+                                    <path d="M12 20H20.5M18 10L21 7L17 3L14 6M18 10L8 20H4V16L14 6M18 10L14 6"/>
+                                </svg>
+                                Edit
+                            </button>
+                            <button class="action-btns">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="19.5"
+                                    height="19.5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    preserveAspectRatio="xMidYMid meet"
+                                >
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                                Duplicate
+                            </button>
+                            <button class="action-btns">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="21"
+                                    height="21"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    preserveAspectRatio="xMidYMid meet"
+                                >
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <path d="m14 2 6 6"/>
+                                    <path d="m9.5 12.5 5 5"/>
+                                    <path d="m14.5 12.5-5 5"/>
+                                </svg>
+                                Delete
+                            </button>
+                            <button class="action-btns" id="filter-action-btn">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="22"
+                                    height="22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    preserveAspectRatio="xMidYMid meet"
+                                >
+                                    <line x1="4" y1="7" x2="12" y2="7"/>
+                                    <line x1="4" y1="17" x2="6" y2="17"/>
+                                    <line x1="18" y1="7" x2="20" y2="7"/>
+                                    <line x1="13" y1="17" x2="20" y2="17"/>
+                                    <circle cx="15" cy="7" r="3"/>
+                                    <circle cx="9" cy="17" r="3"/>
+                                </svg>
+                                Filter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="table-cds">
+                            <thead class="thead-cds">
+                                <tr>
+                                    <th><input type="checkbox" id="checkAll"></th>
+                                    <th>MRN Code</th>
+                                    <th>Description</th>
+                                    <th>Net weight (kg)</th>
+                                    <th>P code</th>
+                                    <th>Quantity</th>
+                                    <th>Total price</th>
+                                    <th>Currency</th>
+                                </tr>
+                            </thead>
+                            <tbody class="tbody-cds">
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539210010</td>
+                                    <td>Outdoor Lantern / Solar Outdoor Light</td>
+                                    <td>90,000</td>
+                                    <td>PK</td>
+                                    <td>45,00</td>
+                                    <td>2 950,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539220010</td>
+                                    <td>Table Lamp / Industrial High Bay Light</td>
+                                    <td>72,500</td>
+                                    <td>PK</td>
+                                    <td>20,00</td>
+                                    <td>1 525,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>9405100010</td>
+                                    <td>Floor Lamp / Smart Table Lamp</td>
+                                    <td>60,000</td>
+                                    <td>PK</td>
+                                    <td>28,00</td>
+                                    <td>1 400,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>9405200010</td>
+                                    <td>Chandelier / Emergency Light</td>
+                                    <td>68,000</td>
+                                    <td>PK</td>
+                                    <td>34,00</td>
+                                    <td>1 900,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539110010</td>
+                                    <td>Pendant Light / LED Downlight</td>
+                                    <td>55,000</td>
+                                    <td>PK</td>
+                                    <td>18,00</td>
+                                    <td>800,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539210010</td>
+                                    <td>Outdoor Lantern / Solar Outdoor Light</td>
+                                    <td>90,000</td>
+                                    <td>PK</td>
+                                    <td>45,00</td>
+                                    <td>2 950,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539220010</td>
+                                    <td>Table Lamp / Industrial High Bay Light</td>
+                                    <td>72,500</td>
+                                    <td>PK</td>
+                                    <td>20,00</td>
+                                    <td>1 525,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>9405100010</td>
+                                    <td>Floor Lamp / Smart Table Lamp</td>
+                                    <td>60,000</td>
+                                    <td>PK</td>
+                                    <td>28,00</td>
+                                    <td>1 400,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>9405200010</td>
+                                    <td>Chandelier / Emergency Light</td>
+                                    <td>68,000</td>
+                                    <td>PK</td>
+                                    <td>34,00</td>
+                                    <td>1 900,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539110010</td>
+                                    <td>Pendant Light / LED Downlight</td>
+                                    <td>55,000</td>
+                                    <td>PK</td>
+                                    <td>18,00</td>
+                                    <td>800,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539210010</td>
+                                    <td>Outdoor Lantern / Solar Outdoor Light</td>
+                                    <td>90,000</td>
+                                    <td>PK</td>
+                                    <td>45,00</td>
+                                    <td>2 950,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539220010</td>
+                                    <td>Table Lamp / Industrial High Bay Light</td>
+                                    <td>72,500</td>
+                                    <td>PK</td>
+                                    <td>20,00</td>
+                                    <td>1 525,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>9405100010</td>
+                                    <td>Floor Lamp / Smart Table Lamp</td>
+                                    <td>60,000</td>
+                                    <td>PK</td>
+                                    <td>28,00</td>
+                                    <td>1 400,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>9405200010</td>
+                                    <td>Chandelier / Emergency Light</td>
+                                    <td>68,000</td>
+                                    <td>PK</td>
+                                    <td>34,00</td>
+                                    <td>1 900,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                                <tr class="table-cds-row">
+                                    <td><input type="checkbox" class="row-check"></td>
+                                    <td>8539110010</td>
+                                    <td>Pendant Light / LED Downlight</td>
+                                    <td>55,000</td>
+                                    <td>PK</td>
+                                    <td>18,00</td>
+                                    <td>800,00</td>
+                                    <td>EUR</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Table Columns Overlay + Modal -->
+                <div id="cdsModal" class="modal">
+                    <div class="modal-content-container">
+                        <div class="modal-content">
+                            <div class="modal-title">
+                                <h2>Select displayed columns: </h2>
+                                <button class="modal-btn-exit">X</button>
+                            </div>
+                            <div class="checkbox-list-container">
+                                <div class="checkbox-list">
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">MRN No.</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Form Type</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Total Parcel Value</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Calculated Duties</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Payment Reference Number</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Item Quantity</span>
+                                    </div>
+                                </div>
+                                <div class="checkbox-list">
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Consignor</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Consignee</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Status</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Trader Reference Number</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Lorem, ipsum.</span>
+                                    </div>
+                                    <div class="modal-checkbox-item">
+                                        <input type="checkbox" class="desc-modal-checkboxes">
+                                        <span class="modal-checkbox-item-span">Lorem, ipsum dolor.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="save-btn">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="22"
+                                    height="22"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    preserveAspectRatio="xMidYMid meet"
+                                >
+                                    <path d="M8 20H6C4.89543 20 4 19.1046 4 18V6C4 4.89543 4.89543 4 6 4H9M8 20V14C8 13.4477 8.44772 13 9 13H15C15.5523 13 16 13.4477 16 14V20M8 20H16M16 20H18C19.1046 20 20 19.1046 20 18V8.82843C20 8.29799 19.7893 7.78929 19.4142 7.41421L16.5858 4.58579C16.2107 4.21071 15.702 4 15.1716 4H15M15 4V7C15 7.55228 14.5523 8 14 8H10C9.44772 8 9 7.55228 9 7V4M15 4H9"/>
+                                </svg>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Filter Overlay + Modal -->
+                <div id="cdsModalFilters" class="modal">
+                    <div class="modal-content-container" id="modal-content-container-filter">
+                        <div class="modal-content">
+                            <div class="modal-title">
+                                <h2>Filter declarations: </h2>
+                                <button class="modal-btn-exit">X</button>
+                            </div>
+                            <div class="filter-list-container">
+                                <div class="filter-list">
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">MRN Number:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Form Type:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Total Parcel Value:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Calculated Duties:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Payment Ref. Number:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                </div>
+                                <div class="filter-list">
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Item Quantity:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Consignor:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Consignee:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Status:</span>
+                                        <input class="filter-list-item-input" type="text">
+                                    </div>
+                                    <div class="filter-list-item">
+                                        <span class="filter-list-item-span">Date:</span>
+                                        <input class="filter-list-item-input" type="date">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="search-btn-container">
+                                <button class="search-btn">
+                                    <svg
+                                        class="link-icon"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                        preserveAspectRatio="xMidYMid meet"
+                                    >
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.35-4.35"/>
+                                    </svg>
+                                    Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

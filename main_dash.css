@@ -1,0 +1,232 @@
+.content-col{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100%;
+    width: 49.5%;
+    gap: 2%;
+}
+
+#content-module-left{
+    justify-content: flex-start;
+    height: 87vh;
+}
+
+#last-content-row{
+    margin-bottom: 1vh;
+}
+
+.content-module{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 48.5%;
+    background-color: var(--app-white);
+    border-radius: 5px;
+}
+
+.content-module-header{
+    width: 100%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0rem;
+}
+
+.content-module-header svg{
+    width: 20px;
+    height: 20px;
+    color: var(--btns-cds);
+}
+
+#first-content-row{
+    height: 100vh;
+}
+
+.span-module-header{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dash-list-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 95%;
+    width: 95%;
+    border-radius: 5px;
+}
+
+.dash-list{
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between;
+    align-items: center; */
+    gap: 0.75rem;
+    width: 100%;
+    height: 75%;
+    list-style: none;
+    margin: 0;
+    padding: 0rem;
+    overflow-y: auto;
+}
+
+#dash-list-left{
+    height: 90%;
+}
+
+.dash-list-item, .noti-list-item{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 96.5%;
+    border: 1px solid var(--dash-border);
+    border-radius: 5px;
+}
+
+.dash-list-item{
+    max-height: 33%;
+}
+
+.noti-list-item{
+    max-height: 60%;
+    gap: 4%;
+}
+
+.mrn-display, .noti-display{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 2% 0% 2% 2%;
+}
+
+.mrn-display{
+    width: 80%;
+    gap: 6%;
+}
+
+.noti-display{
+    width: 70%;
+    gap: 4%;
+}
+
+.kpi-display{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2%;
+}
+
+.kpi-cleared{
+    color: var(--cleared-dash);
+}
+
+.kpi-accepted-received{
+    color: var(--accepted-received-dash);
+}
+
+.kpi-rejected{
+    color: var(--rejected-dash);
+}
+
+.kpi-cancelled{
+    color: var(--canceled-dash);
+}
+
+.kpi-archived{
+    color: var(--archived-dash);
+}
+
+.kpi-draft{
+    color: var(--draft-dash);
+}
+
+.kpi-sub{
+    color: var(--sub-dash);
+}
+
+.status-display, .date-display{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 2% 2% 2% 0%;
+}
+
+.status-display{
+    width: 20%;
+    gap: 6%;
+}
+
+.date-display{
+    width: 30%;
+    gap: 10%;
+}
+
+.mrn-span, .noti-span{
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.noti-mrn-desc{
+    font-size: 15px;
+    font-weight: 200;
+}
+
+.info-span, .data-status, .info-noti-span{
+    font-size: 14px;
+    font-weight: 100;
+    color: var(--canceled-dash);
+}
+
+.item-status-container, .noti-status-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5% 0%;
+    border-radius: 15px;
+}
+
+.noti-status-container{
+    width: 65%;
+}
+
+.item-status-container{
+    width: 95%;
+}
+
+.status-success{
+    background-color: var(--status-success-background);
+    color: var(--status-success-text);
+}
+
+.status-alert{
+    background-color: var(--status-alert-background);
+    color: var(--status-alert-text);
+}
+
+.status-urgent{
+    background-color: var(--status-urgent-background);
+    color: var(--status-urgent-text);
+}
+
+.status-pending{
+    background-color: var(--status-pending-background);
+    color: var(--status-pending-text);
+}
+
+.item-status{
+    font-size: 14px;
+    font-weight: 300;
+}

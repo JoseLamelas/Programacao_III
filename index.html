@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.js"
+      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/main_dash.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="app-sidebar">
+        <div class="sidebar-logo">
+          <img src="assets/img/logo.png" alt="logo" class="logo" />
+        </div>
+        <div class="sidebar-refs-container">
+          <!--Main-->
+          <span class="sidebar-refs-topics">Dashboard</span>
+          <div class="sidebar-opts-container">
+            <a href="" class="sidebar-opts">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="feather feather-home"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span class="sidebar-opts-desc">Main</span>
+            </a>
+          </div>
+          <div class="sidebar-breaks"></div>
+          <!--Fichas-->
+          <span class="sidebar-refs-topics">Processos</span>
+          <div class="sidebar-opts-container">
+            <!--Individuo-->
+            <a href="decs.html" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <defs />
+                <path
+                  d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
+                />
+                <path
+                  d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z"
+                />
+              </svg>
+              <span class="sidebar-opts-desc">Indivíduo</span>
+            </a>
+            <!--Empresas-->
+            <a href="decs.html" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+              >
+                <defs />
+                <line x1="11.04" y1="14.88" x2="12.96" y2="14.88" />
+                <line x1="11.04" y1="11.04" x2="12.96" y2="11.04" />
+                <line x1="11.04" y1="7.21" x2="12.96" y2="7.21" />
+                <line x1="7.21" y1="14.88" x2="9.13" y2="14.88" />
+                <line x1="7.21" y1="11.04" x2="9.13" y2="11.04" />
+                <line x1="7.21" y1="7.21" x2="9.13" y2="7.21" />
+                <line x1="14.88" y1="14.88" x2="16.79" y2="14.88" />
+                <line x1="14.88" y1="11.04" x2="16.79" y2="11.04" />
+                <line x1="14.88" y1="7.21" x2="16.79" y2="7.21" />
+                <rect x="9.13" y="18.71" width="5.75" height="3.83" />
+                <line x1="23.5" y1="22.54" x2="0.5" y2="22.54" />
+                <polygon
+                  points="16.79 3.38 16.79 1.46 7.21 1.46 7.21 3.38 4.33 3.38 4.33 22.54 19.67 22.54 19.67 3.38 16.79 3.38"
+                />
+              </svg>
+              <span class="sidebar-opts-desc">Empresa</span>
+            </a>
+          </div>
+          <div class="sidebar-breaks"></div>
+          <!--Data-->
+          <span class="sidebar-refs-topics">Documentação</span>
+          <div class="sidebar-opts-container">
+            <!--Upload-->
+            <a href="" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                id="sidebar-svg-upload"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs />
+                <path
+                  d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H12M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                />
+                <path d="M17.5 21L17.5 15M17.5 15L20 17.5M17.5 15L15 17.5" />
+              </svg>
+              <span class="sidebar-opts-desc">Upload</span>
+            </a>
+            <!--Export-->
+            <a href="" class="sidebar-opts">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs />
+                <path d="M13 11L21.2 2.8" />
+                <path d="M22 6.8V2H17.2" />
+                <path
+                  d="M11 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15C20 22 22 20 22 15V13"
+                />
+              </svg>
+              <span class="sidebar-opts-desc">Exportar</span>
+            </a>
+          </div>
+        </div>
+        <div class="sidebar-btn-end">
+          <div class="sidebar-btn-end-container">
+            <!--BTN FAQ-->
+            <button class="sidebar-end-btns">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <path d="M12 17h.01" />
+              </svg>
+            </button>
+            <!--BTN Settings-->
+            <button class="sidebar-end-btns">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.65"
+                viewBox="0 0 24 24"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <circle r="3" cy="12" cx="12"></circle>
+                <path
+                  fill-rule="evenodd"
+                  d="m10.069 3.364c.646-1.817 3.216-1.817 3.862 0 .407 1.144 1.714 1.685 2.811 1.164 1.742-.828 3.559 1.00 2.731 2.731-.521 1.097.02 2.404 1.164 2.811 1.817.646 1.817 3.216 0 3.862-1.144.407-1.685 1.714-1.164 2.811.828 1.742-1.00 3.559-2.731 2.731-1.097-.521-2.404.02-2.811 1.164-.646 1.817-3.216 1.817-3.862 0-.407-1.144-1.714-1.685-2.811-1.164-1.742.828-3.559-1.00-2.731-2.731.521-1.097-.02-2.404-1.164-2.811-1.817-.646-1.817-3.216 0-3.862 1.144-.407 1.685-1.714 1.164-2.811-.828-1.742 1.00-3.559 2.731-2.731 1.097.521 2.404-.02 2.811-1.164z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+            <!--BTN LOGOUT-->
+            <button class="sidebar-end-btns">
+              <svg
+                class="link-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+                transform="matrix(-1,0,0,1,0,0)"
+              >
+                <defs />
+                <path d="M15 12L2 12M2 12L5.5 9M2 12L5.5 15" />
+                <path
+                  d="M9.00195 7C9.01406 4.82497 9.11051 3.64706 9.87889 2.87868C10.7576 2 12.1718 2 15.0002 2H16.0002C18.8286 2 20.2429 2 21.1215 2.87868C22.0002 3.75736 22.0002 5.17157 22.0002 8V16C22.0002 18.8284 22.0002 20.2426 21.1215 21.1213C20.3531 21.8897 19.1752 21.9862 17 21.9983M9.00195 17C9.01406 19.175 9.11051 20.3529 9.87889 21.1213C10.5202 21.7626 11.4467 21.9359 13 21.9827"
+                />
+              </svg>
+            </button>
+            <!--COLLAPSE-->
+          </div>
+        </div>
+      </div>
+      <div class="app-main-content">
+        <div class="app-header">
+          <div class="app-header-left">
+            <a href="" class="tabs-header-left active-tab"
+              ><span>Overview</span></a
+            >
+          </div>
+          <div class="app-header-right">
+            <button class="theme-switch">
+              <svg
+                class="moon"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <defs></defs>
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+            </button>
+            <button class="notification-btn">
+              <svg
+                class="notification"
+                fill="currentColor"
+                stroke="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="0"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <defs></defs>
+                <path
+                  d="M10,21h4a2,2,0,0,1-4,0ZM3.076,18.383a1,1,0,0,1,.217-1.09L5,15.586V10a7.006,7.006,0,0,1,6-6.92V2a1,1,0,0,1,2,0V3.08A7.006,7.006,0,0,1,19,10v5.586l1.707,1.707A1,1,0,0,1,20,19H4A1,1,0,0,1,3.076,18.383ZM6.414,17H17.586l-.293-.293A1,1,0,0,1,17,16V10A5,5,0,0,0,7,10v6a1,1,0,0,1-.293.707Z"
+                ></path>
+              </svg>
+            </button>
+            <button class="stats-btn">
+              <svg
+                class="stats"
+                fill="currentColor"
+                stroke="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="0"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <defs></defs>
+                <path
+                  d="M23,24H1a1,1,0,0,1-1-1V1A1,1,0,0,1,2,1V22H23A1,1,0,0,1,23,24ZM18,20a1,1,0,0,1-1-1V8a1,1,0,0,1,2,0V19A1,1,0,0,1,18,20Zm-4,0h0a1,1,0,0,1-1-1V12a1,1,0,0,1,1-1h0a1,1,0,0,1,1,1v7A1,1,0,0,1,14,20Zm-4,0a1,1,0,0,1-1-1V3a1,1,0,0,1,2,0V19A1,1,0,0,1,10,20ZM6,20a1,1,0,0,1-1-1V9a1,1,0,0,1,2,0V19A1,1,0,0,1,6,20Z"
+                ></path>
+              </svg>
+            </button>
+            <button class="profile-btn">
+              <img src="../assets/img/user.png" />
+              <span>System</span>
+            </button>
+          </div>
+        </div>
+        <div class="app-content-container">
+          <div class="content-col" id="first-content-col">
+            <div class="content-module" id="content-module-left">
+              <div class="content-module-header">
+                <!--Notification icon-->
+                <svg
+                  class="notification"
+                  fill="currentColor"
+                  stroke="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="0"
+                  width="64"
+                  height="64"
+                  viewBox="0 0 24 24"
+                >
+                  <defs></defs>
+                  <path
+                    d="M10,21h4a2,2,0,0,1-4,0ZM3.076,18.383a1,1,0,0,1,.217-1.09L5,15.586V10a7.006,7.006,0,0,1,6-6.92V2a1,1,0,0,1,2,0V3.08A7.006,7.006,0,0,1,19,10v5.586l1.707,1.707A1,1,0,0,1,20,19H4A1,1,0,0,1,3.076,18.383ZM6.414,17H17.586l-.293-.293A1,1,0,0,1,17,16V10A5,5,0,0,0,7,10v6a1,1,0,0,1-.293.707Z"
+                  ></path>
+                </svg>
+                <span class="span-module-header">Últimas Atualizações</span>
+              </div>
+              <div class="dash-list-container">
+                <ul class="dash-list" id="dash-list-left">
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº: 123456</span>
+                      <span class="noti-mrn-desc">Nuno Melo Pacheco</span>
+                      <span class="info-noti-span"
+                        >Ocorrência acrescentada ao processo do indivíduo (id:
+                        987654)</span
+                      >
+                    </div>
+                    <div class="date-display">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº 234567</span>
+                      <span class="noti-mrn-desc">Carlos Manuel Rocha</span>
+                      <span class="info-noti-span"
+                        >Atualização da última morada conhecida do indivíduo
+                        (id: 987654)</span
+                      >
+                    </div>
+                    <div class="date-display" id="mrn-status">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº 345678</span>
+                      <span class="noti-mrn-desc">Manuel Filipe Carvalho</span>
+                      <span class="info-noti-span"
+                        >Atualização de último veículo conhecido do indivíduo
+                        (id: 987654)</span
+                      >
+                    </div>
+                    <div class="date-display" id="mrn-status">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº 345678</span>
+                      <span class="noti-mrn-desc">Manuel Filipe Carvalho</span>
+                      <span class="info-noti-span"
+                        >Atualização de último veículo conhecido do indivíduo
+                        (id: 987654)</span
+                      >
+                    </div>
+                    <div class="date-display" id="mrn-status">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº 345678</span>
+                      <span class="noti-mrn-desc">Manuel Filipe Carvalho</span>
+                      <span class="info-noti-span"
+                        >Atualização de último veículo conhecido do indivíduo
+                        (id: 987654)</span
+                      >
+                    </div>
+                    <div class="date-display" id="mrn-status">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº 345678</span>
+                      <span class="noti-mrn-desc">Manuel Filipe Carvalho</span>
+                      <span class="info-noti-span"
+                        >Atualização de último veículo conhecido do indivíduo
+                        (id: 987654)</span
+                      >
+                    </div>
+                    <div class="date-display" id="mrn-status">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                  <li class="noti-list-item">
+                    <div class="noti-display">
+                      <span class="noti-span">Processo nº 345678</span>
+                      <span class="noti-mrn-desc">Manuel Filipe Carvalho</span>
+                      <span class="info-noti-span"
+                        >Atualização de último veículo conhecido do indivíduo
+                        (id: 987654)</span
+                      >
+                    </div>
+                    <div class="date-display" id="mrn-status">
+                      <div class="noti-status-container status-alert">
+                        <span class="item-status">Atualização</span>
+                      </div>
+                      <span class="data-status">30/08/2025 05:15PM</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="content-col">
+            <div class="content-module">
+              <div class="content-module-header">
+                <svg
+                  class="link-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  <rect width="20" height="14" x="2" y="6" rx="2" />
+                </svg>
+                <span class="span-module-header">Detalhes</span>
+              </div>
+              <div class="dash-list-container">
+                <span>Ainda nada a apresentar!</span>
+                <!-- <ul class="dash-list">
+                  <li class="dash-list-item">
+                    <div class="mrn-display">
+                      <span class="mrn-span">HRI1KJXY9L52BQRMJW</span>
+                      <span class="info-span">Vem daqui - Vai para aqui</span>
+                    </div>
+                    <div class="status-display" id="mrn-status">
+                      <div class="item-status-container status-success">
+                        <span class="item-status">Success</span>
+                      </div>
+                      <span class="data-status">1 day(s) ago</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="mrn-display">
+                      <span class="mrn-span">HRI1KJXY9L52BQRMJW</span>
+                      <span class="info-span">Vem daqui - Vai para aqui</span>
+                    </div>
+                    <div class="status-display" id="mrn-status">
+                      <div class="item-status-container status-success">
+                        <span class="item-status">Success</span>
+                      </div>
+                      <span class="data-status">1 day(s) ago</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="mrn-display">
+                      <span class="mrn-span">HRI1KJXY9L52BQRMJW</span>
+                      <span class="info-span">Vem daqui - Vai para aqui</span>
+                    </div>
+                    <div class="status-display" id="mrn-status">
+                      <div class="item-status-container status-success">
+                        <span class="item-status">Success</span>
+                      </div>
+                      <span class="data-status">1 day(s) ago</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="mrn-display">
+                      <span class="mrn-span">HRI1KJXY9L52BQRMJW</span>
+                      <span class="info-span">Vem daqui - Vai para aqui</span>
+                    </div>
+                    <div class="status-display" id="mrn-status">
+                      <div class="item-status-container status-success">
+                        <span class="item-status">Success</span>
+                      </div>
+                      <span class="data-status">1 day(s) ago</span>
+                    </div>
+                  </li>
+                </ul> -->
+              </div>
+            </div>
+            <div class="content-module">
+              <div class="content-module-header">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  width="60"
+                  height="60"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M14.12 10.163l1.715.858c.22.11.22.424 0 .534L8.267 15.34a.598.598 0 0 1-.534 0L.165 11.555a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0l5.317-2.66zM7.733.063a.598.598 0 0 1 .534 0l7.568 3.784a.3.3 0 0 1 0 .535L8.267 8.165a.598.598 0 0 1-.534 0L.165 4.382a.299.299 0 0 1 0-.535L7.733.063z"
+                  />
+                  <path
+                    d="M14.12 6.576l1.715.858c.22.11.22.424 0 .534l-7.568 3.784a.598.598 0 0 1-.534 0L.165 7.968a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0l5.317-2.659z"
+                  />
+                </svg>
+                <span class="span-module-header">Resumo Operacional</span>
+              </div>
+              <div class="dash-list-container">
+                <ul class="dash-list">
+                  <li class="dash-list-item">
+                    <div class="kpi-display">
+                      <span class="kpi-status-span">Total Declarations</span>
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-cleared">
+                      <span class="kpi-status-span">Cleared Declarations</span>
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-accepted-received">
+                      <span class="kpi-status-span"
+                        >CDS Accepted Declaration</span
+                      >
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-accepted-received">
+                      <span class="kpi-status-span"
+                        >CDS Received Declaration</span
+                      >
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-rejected">
+                      <span class="kpi-status-span"
+                        >CDS Rejected Declaration</span
+                      >
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-cancelled">
+                      <span class="kpi-status-span"
+                        >CDS Cancelled Declaration</span
+                      >
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-archived">
+                      <span class="kpi-status-span">Archived Declarations</span>
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-draft">
+                      <span class="kpi-status-span">Draft Declaration</span>
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                  <li class="dash-list-item">
+                    <div class="kpi-display kpi-sub">
+                      <span class="kpi-status-span"
+                        >CDS Submitted Declaration</span
+                      >
+                      <span class="kpi-number-span">32</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
